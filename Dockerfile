@@ -18,8 +18,8 @@ RUN hugo mod get
 
 # Build and obfuscate the personal site
 RUN hugo --minify --environment production --cleanDestinationDir
-RUN go run github.com/wigglep1ne/aboutme/cmd/obfuscate@latest ./public || true
-RUN node scripts/refresh-css-fingerprints.js ./public
+RUN go run github.com/wigglep1ne/theme/cmd/obfuscate@v0.1.1 -verbose ./public
+RUN node scripts/refresh-asset-fingerprints.js ./public
 
 # Stage 2 — serve
 FROM nginx:alpine

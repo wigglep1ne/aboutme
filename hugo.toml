@@ -50,4 +50,4 @@ title = "wigglep1ne | About me"
 
 [[module.imports]]
   path = "github.com/wigglep1ne/theme"
-  version = "v0.1.0"
+  version = "v0.1.1"

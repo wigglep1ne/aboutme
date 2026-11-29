@@ -55,9 +55,13 @@ hugo --minify --environment production --cleanDestinationDir \
     --config hugo.toml --logLevel info
 
 echo "Obfuscating generated site assets"
-GOPROXY=direct go run github.com/lbenicio/theme/cmd/obfuscate@v0.7.2 -verbose ./public
+if [ -f "$local_theme/cmd/obfuscate/main.go" ]; then
+    (cd "$local_theme" && GOPROXY=direct go run ./cmd/obfuscate -verbose "$repo_root/public")
+else
+    GOPROXY=direct go run github.com/wigglep1ne/theme/cmd/obfuscate@v0.1.1 -verbose ./public
+fi
 
 echo "Refreshing generated stylesheet fingerprints"
-node scripts/refresh-css-fingerprints.js ./public
+node scripts/refresh-asset-fingerprints.js ./public
 
 echo "Cloudflare build complete: $(find public -type f | wc -l | tr -d ' ') files"
