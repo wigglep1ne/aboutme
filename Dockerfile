@@ -18,7 +18,7 @@ RUN hugo mod get
 
 # Build and obfuscate the personal site
 RUN hugo --minify --environment production --cleanDestinationDir
-RUN go run github.com/wigglep1ne/wigglep1ne.github.io/cmd/obfuscate@latest ./public || true
+RUN go run github.com/wigglep1ne/aboutme/cmd/obfuscate@latest ./public || true
 RUN node scripts/refresh-css-fingerprints.js ./public
 
 # Stage 2 — serve

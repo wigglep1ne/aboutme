@@ -15,7 +15,7 @@ The following versions of `wigglep1ne.github.io` are currently supported with se
 
 Please report security issues responsibly and privately.
 
-- Preferred: Open a private report via GitHub Security Advisories — [Create a private advisory](https://github.com/wigglep1ne/wigglep1ne.github.io/security/advisories/new)
+- Preferred: Open a private report via GitHub Security Advisories — [Create a private advisory](https://github.com/wigglep1ne/aboutme/security/advisories/new)
 - Alternative: If you prefer email, use the contact email published on the site (configured via `NEXT_PUBLIC_CONTACT_EMAIL`). For encrypted mail, you can use the PGP key located at `public/pgp/public.asc` in this repository (served at `/pgp/public.asc` when the site is running).
 
 When reporting, please include:

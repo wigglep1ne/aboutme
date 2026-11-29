@@ -1,3 +1,3 @@
-module github.com/wigglep1ne/wigglep1ne.github.io
+module github.com/wigglep1ne/aboutme
 
 go 1.27.0
