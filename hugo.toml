@@ -1,5 +1,5 @@
 baseURL = "https://wigglep1ne.dev"
-locale = "en-us"
+locale = "en-US"
 title = "wigglep1ne | About me"
 
 [params]

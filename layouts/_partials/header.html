@@ -1,6 +1,6 @@
 <header>
   <nav class="site-nav" aria-label="Primary navigation">
-    <a href="{{ .Site.BaseURL }}" class="brand">{{ .Site.Params.author }}</a>
+    <a href="{{ site.BaseURL }}" class="brand">{{ site.Params.author }}</a>
     <div class="nav-menu">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
         <span aria-hidden="true"></span>
@@ -8,10 +8,10 @@
         <span aria-hidden="true"></span>
       </button>
       <div class="nav-links" id="primary-navigation">
-        <a href="{{ .Site.BaseURL }}">Home</a>
-        <a href="{{ .Site.BaseURL }}about">About</a>
+        <a href="{{ site.BaseURL }}">Home</a>
+        <a href="{{ site.BaseURL }}about">About</a>
         <a href="https://blog.wigglep1ne.dev/">Blog</a>
-        <a href="{{ .Site.BaseURL }}contact">Contact</a>
+        <a href="{{ site.BaseURL }}contact">Contact</a>
         <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
       </div>
     </div>

@@ -1,0 +1,33 @@
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description | default site.Params.author }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}">
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description | default site.Params.author }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}">
+<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description | default site.Params.author }}{{ end }}">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{ if .IsHome }}Person{{ else }}WebPage{{ end }}",
+  "name": "{{ site.Params.author }}",
+  "url": "{{ .Permalink }}",
+  {{ if .IsHome }}
+  "email": "{{ site.Params.email }}",
+  "sameAs": [
+    {{ with site.Params.github }}"{{ . }}"{{ end }}{{ if and site.Params.github site.Params.linkedin }},{{ end }}
+    {{ with site.Params.linkedin }}"{{ . }}"{{ end }}{{ if and site.Params.linkedin site.Params.twitter }},{{ end }}
+    {{ with site.Params.twitter }}"{{ . }}"{{ end }}
+  ]
+  {{ end }}
+}
+</script>

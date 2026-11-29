@@ -2,8 +2,8 @@
 <article>
   <h1>{{ .Title }}</h1>
 
-  {{ $postUrl := .Site.Params.contactPostUrl }}
-  {{ $contactEmail := .Site.Params.email }}
+  {{ $postUrl := site.Params.contactPostUrl }}
+  {{ $contactEmail := site.Params.email }}
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;width:80vw;max-width:64rem;margin:0 auto;">
     <div>
@@ -55,7 +55,7 @@
           const toast = document.getElementById('contact-toast');
           const submitButton = form ? form.querySelector('[data-submit-button]') : null;
           const encryptionCheckbox = document.getElementById('encrypt-message');
-          const publicKeyUrl = '{{ .Site.BaseURL }}static/pgp/public.asc';
+          const publicKeyUrl = '{{ site.BaseURL }}static/pgp/public.asc';
           let publicKeyPromise;
           let toastTimeout;
 
@@ -149,12 +149,12 @@
       <pre data-pgp-block style="padding:.75rem;border:1px solid var(--fg);border-radius:4px;background:var(--bg);color:var(--fg);font-size:.7rem;white-space:pre-wrap;overflow-x:auto;margin-top:1rem;max-height:300px;overflow-y:auto;"></pre>
       <div style="display:flex;gap:.5rem;margin-top:.75rem;">
         <button type="button" onclick="copyPgp()" style="padding:.3rem .75rem;border:1px solid var(--fg);border-radius:4px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:.8rem;">Copy</button>
-        <a href="{{ .Site.BaseURL }}static/pgp/public.asc" download style="padding:.3rem .75rem;border:1px solid var(--fg);border-radius:4px;color:var(--fg);text-decoration:none;font-size:.8rem;">Download</a>
+        <a href="{{ site.BaseURL }}static/pgp/public.asc" download style="padding:.3rem .75rem;border:1px solid var(--fg);border-radius:4px;color:var(--fg);text-decoration:none;font-size:.8rem;">Download</a>
       </div>
       <script>
         (async function(){
           try {
-            const res = await fetch("{{ .Site.BaseURL }}static/pgp/public.asc", { cache: 'force-cache' });
+            const res = await fetch("{{ site.BaseURL }}static/pgp/public.asc", { cache: 'force-cache' });
             const target = document.querySelector('[data-pgp-block]');
             if (!target) return;
             if (res.ok) { target.textContent = (await res.text()).trim(); }

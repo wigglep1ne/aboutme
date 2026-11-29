@@ -1,0 +1,3 @@
+{{ with site.Params.umamiWebsiteId }}
+<script defer src="{{ site.Params.umamiScriptUrl }}" data-website-id="{{ . }}"></script>
+{{ end }}

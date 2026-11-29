@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Locale }}">
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 <head>
-  {{ partial "head.html" . }}
+  {{ partials.Include "head.html" . }}
 </head>
 <body>
-  {{ partial "header.html" . }}
+  {{ partials.Include "header.html" . }}
   <main>
     {{ block "main" . }}{{ end }}
   </main>
-  {{ partial "footer.html" . }}
+  {{ partials.Include "footer.html" . }}
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
     const navigationMenu = document.querySelector('#primary-navigation');
