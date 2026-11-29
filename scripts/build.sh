@@ -4,7 +4,7 @@ set -euo pipefail
 # Cloudflare Workers Builds settings (configure in the Worker dashboard):
 #   Build command: bash scripts/build.sh
 #   Deploy command: npx --yes wrangler@4 deploy --config wrangler.toml
-#   Build variables: HUGO_VERSION=0.170.1, GO_VERSION=1.27.4
+#   Build variables: HUGO_VERSION=0.170.1, GO_VERSION=1.27.3
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"

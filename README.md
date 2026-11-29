@@ -26,7 +26,7 @@ The site deploys as Workers Static Assets using `wrangler.toml`. In the Workerâ€
 
 - Build command: `bash scripts/build.sh`
 - Deploy command: `npx --yes wrangler@4 deploy --config wrangler.toml`
-- Build variables: `HUGO_VERSION=0.170.1`, `GO_VERSION=1.27.4`
+- Build variables: `HUGO_VERSION=0.170.1`, `GO_VERSION=1.27.3`
 
 The Worker name in the Cloudflare dashboard must match `name` in `wrangler.toml`. The config serves only `wigglep1ne.dev`; the `workers.dev` and version URL endpoints are disabled.
 
