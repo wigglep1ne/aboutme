@@ -57,6 +57,6 @@ echo "Obfuscating generated site assets"
 go tool github.com/wigglep1ne/theme/cmd/obfuscate -verbose ./public
 
 echo "Refreshing generated asset fingerprints"
-node scripts/refresh-asset-fingerprints.js ./public
+bash scripts/refresh-asset-fingerprints.sh ./public
 
 echo "Cloudflare build complete: $(find public -type f | wc -l | tr -d ' ') files"

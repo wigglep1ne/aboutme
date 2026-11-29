@@ -2,6 +2,7 @@
 FROM ghcr.io/gohugoio/hugo:v0.170.1 AS build
 
 USER root
+RUN apk add --no-cache bash
 RUN hugo version && go version && node --version
 
 WORKDIR /src
@@ -14,7 +15,7 @@ RUN go mod download
 # Build and obfuscate the personal site
 RUN hugo --minify --environment production --cleanDestinationDir
 RUN go tool github.com/wigglep1ne/theme/cmd/obfuscate -verbose ./public
-RUN node scripts/refresh-asset-fingerprints.js ./public
+RUN bash scripts/refresh-asset-fingerprints.sh ./public
 
 # Stage 2 — serve
 FROM nginx:alpine
