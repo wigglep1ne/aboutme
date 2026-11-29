@@ -58,4 +58,7 @@ hugo --minify --environment production --cleanDestinationDir \
 echo "Obfuscating generated site assets"
 GOPROXY=direct go run github.com/lbenicio/theme/cmd/obfuscate@v0.7.2 -verbose ./public
 
+echo "Refreshing generated stylesheet fingerprints"
+node scripts/refresh-css-fingerprints.js ./public
+
 echo "Cloudflare build complete: $(find public -type f | wc -l | tr -d ' ') files"
