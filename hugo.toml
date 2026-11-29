@@ -5,7 +5,7 @@ title = "wigglep1ne | About me"
 [params]
   author = "wigglep1ne"
   email = "hi@wigglep1ne.dev"
-  description = "wigglep1ne - Enthusiast"
+  description = "A pine that wiggles, even when the air is still. Its roots stay firm; this is simply how it grows."
 
   # Umami analytics
   umamiScriptUrl = "https://analytics.4686189.xyz/script.js"
