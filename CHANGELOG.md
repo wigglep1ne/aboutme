@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Pin the shared Hugo theme at v0.1.1 and manage its obfuscator as a Go tool dependency.
+
+### Fixed
+
+- Download the pinned theme and Go build tools before building the site.
+
 ## [0.1.1] — 2026-06-27
 
 ### Added

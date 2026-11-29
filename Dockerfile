@@ -1,24 +1,19 @@
 # Stage 1 — build the site
-FROM alpine:latest AS build
+FROM ghcr.io/gohugoio/hugo:v0.170.1 AS build
 
-# Install Hugo Extended and Go
-RUN apk add --update --no-cache hugo go git nodejs
-
-# Allow Go to download required toolchain version (go.mod requires >=1.26.4, Alpine ships 1.26.3)
-ENV GOTOOLCHAIN=auto
-
-RUN hugo version && go version
+USER root
+RUN hugo version && go version && node --version
 
 WORKDIR /src
 
 COPY . .
 
-# Download Hugo modules
-RUN hugo mod get
+# Download the pinned Hugo theme and Go build tools.
+RUN go mod download
 
 # Build and obfuscate the personal site
 RUN hugo --minify --environment production --cleanDestinationDir
-RUN go run github.com/wigglep1ne/theme/cmd/obfuscate@v0.1.1 -verbose ./public
+RUN go tool github.com/wigglep1ne/theme/cmd/obfuscate -verbose ./public
 RUN node scripts/refresh-asset-fingerprints.js ./public
 
 # Stage 2 — serve
