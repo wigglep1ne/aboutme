@@ -1,4 +1,6 @@
 github.com/wigglep1ne/theme v0.1.1 h1:nrgHKtE0DAaDdEwIp7sfNyYwHIv27LFg1wsgKQb2rBc=
 github.com/wigglep1ne/theme v0.1.1/go.mod h1:Jho4gs26AhKTBggF1ZAv3O2yI8SvdeA+oX3o8kVdb1M=
+github.com/wigglep1ne/theme v0.1.2 h1:fzwJ+ElzqheRVU01NshP4PEqDajXzR1r6X3YuYVuYrQ=
+github.com/wigglep1ne/theme v0.1.2/go.mod h1:Jho4gs26AhKTBggF1ZAv3O2yI8SvdeA+oX3o8kVdb1M=
 golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
 golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=

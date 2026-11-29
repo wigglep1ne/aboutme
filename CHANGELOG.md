@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Pin the shared Hugo theme at v0.1.1 and manage its obfuscator as a Go tool dependency.
+- Pin the shared Hugo theme at v0.1.2 and manage its obfuscator as a Go tool dependency.
 
 ### Fixed
 
