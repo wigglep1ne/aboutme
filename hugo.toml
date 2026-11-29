@@ -27,10 +27,3 @@ title = "wigglep1ne | About me"
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
-
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-
-[pagination]
-  pagerSize = 5

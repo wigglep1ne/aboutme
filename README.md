@@ -1,6 +1,6 @@
 # wigglep1ne.github.io
 
-Personal page [wigglep1ne.dev](https://wigglep1ne.dev).
+Personal page [wigglep1ne.dev](https://wigglep1ne.dev). Read posts at [blog.wigglep1ne.dev](https://blog.wigglep1ne.dev).
 
 Built with [Hugo](https://gohugo.io) — a fast, zero-dependency static site generator.
 
@@ -48,7 +48,7 @@ The Worker name in the Cloudflare dashboard must match `name` in `wrangler.toml`
 - Zero JavaScript framework — vanilla HTML + minimal inline JS
 - Dark mode with system preference detection and toggle
 - Contact form with optional client-side PGP message encryption
-- Publications with categories, tags, search, pagination, navigation, and numbered table of contents
+- Links to the separate blog at `blog.wigglep1ne.dev`
 - Not zoomable on mobile (`user-scalable=no`)
 
 ## License

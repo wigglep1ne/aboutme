@@ -45,12 +45,6 @@ tar -xzf "$dart_sass_archive" -C "$work_dir"
 export PATH="$work_dir/dart-sass:$PATH"
 sass --version
 
-echo "Generating Open Graph images"
-if ! GOPROXY=direct go run github.com/lbenicio/theme/cmd/ogimage@v0.7.2 \
-    --glob="content/post/*/*/*/*.md" --out="static/assets/og"; then
-    echo "Warning: Open Graph image generation failed; continuing with the site build" >&2
-fi
-
 echo "Building Hugo site"
 hugo --minify --environment production --cleanDestinationDir \
     --config hugo.toml --logLevel info

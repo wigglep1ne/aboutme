@@ -2,7 +2,7 @@
 FROM alpine:latest AS build
 
 # Install Hugo Extended and Go
-RUN apk add --update --no-cache hugo go git
+RUN apk add --update --no-cache hugo go git nodejs
 
 # Allow Go to download required toolchain version (go.mod requires >=1.26.4, Alpine ships 1.26.3)
 ENV GOTOOLCHAIN=auto
@@ -16,11 +16,10 @@ COPY . .
 # Download Hugo modules
 RUN hugo mod get
 
-# Generate OG images and build
-RUN go run github.com/wigglep1ne/wigglep1ne.github.io/cmd/ogimage@latest \
-      --glob="content/post/*.md" --out="static/assets/og" || true
+# Build and obfuscate the personal site
 RUN hugo --minify --environment production --cleanDestinationDir
 RUN go run github.com/wigglep1ne/wigglep1ne.github.io/cmd/obfuscate@latest ./public || true
+RUN node scripts/refresh-css-fingerprints.js ./public
 
 # Stage 2 — serve
 FROM nginx:alpine
