@@ -2,12 +2,12 @@
 
 Personal page [wigglep1ne.dev](https://wigglep1ne.dev). Read posts at [blog.wigglep1ne.dev](https://blog.wigglep1ne.dev).
 
-Built with [Hugo](https://gohugo.io) — a fast, zero-dependency static site generator.
+Built with [Hugo](https://gohugo.io) and the shared [wigglep1ne theme](https://github.com/wigglep1ne/theme).
 
 ## Quick start
 
 ```sh
-hugo server
+HUGO_MODULE_REPLACEMENTS="github.com/wigglep1ne/theme -> $PWD/../theme" hugo server
 ```
 
 Open [http://localhost:1313](http://localhost:1313).
@@ -15,7 +15,7 @@ Open [http://localhost:1313](http://localhost:1313).
 ## Build
 
 ```sh
-hugo --minify --environment production
+bash scripts/build.sh
 ```
 
 Output lands in `public/`.
@@ -33,15 +33,16 @@ The Worker name in the Cloudflare dashboard must match `name` in `wrangler.toml`
 ## Structure
 
 ```
-├── hugo.toml            # Site config (params, contact form, etc.)
-├── content/             # Pages (home, about, contact)
-├── layouts/             # Templates (base, partials, contact)
-│   ├── _default/        # baseof, list, single
-│   ├── partials/        # header, footer
-│   └── contact/         # contact page layout
-├── static/              # Static assets (PGP key, etc.)
+├── go.mod               # Hugo module project
+├── hugo.direct.sum      # Pinned checksum for the shared theme
+├── hugo.toml            # Site config and pinned shared theme
+├── content/             # Home, about, and contact pages
+├── layouts/             # Site-specific home and contact layouts
+├── static/static/pgp/   # Public PGP key
 └── archetypes/          # Default front matter
 ```
+
+Shared layouts, navigation, metadata, styles, and favicons come from [wigglep1ne/theme](https://github.com/wigglep1ne/theme).
 
 ## Features
 
@@ -49,7 +50,7 @@ The Worker name in the Cloudflare dashboard must match `name` in `wrangler.toml`
 - Dark mode with system preference detection and toggle
 - Contact form with optional client-side PGP message encryption
 - Links to the separate blog at `blog.wigglep1ne.dev`
-- Not zoomable on mobile (`user-scalable=no`)
+- Responsive layout with browser zoom enabled
 
 ## License
 

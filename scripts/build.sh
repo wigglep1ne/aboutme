@@ -9,6 +9,11 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
+local_theme="$repo_root/../theme"
+if [ -f "$local_theme/go.mod" ] && [ -z "${HUGO_MODULE_REPLACEMENTS:-}" ]; then
+    export HUGO_MODULE_REPLACEMENTS="github.com/wigglep1ne/theme -> $local_theme"
+fi
+
 expected_hugo_version="${HUGO_VERSION:-0.170.1}"
 actual_hugo_version="$(hugo version | awk '{print $2}' | sed -E 's/^v//; s/[-+].*$//')"
 if [ "$actual_hugo_version" != "$expected_hugo_version" ]; then
