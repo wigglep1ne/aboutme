@@ -17,8 +17,55 @@ title = "wigglep1ne | About me"
   twitter = "https://twitter.com/wigglep1ne"
   reddit = "https://reddit.com/user/wigglep1ne"
 
-  # Contact form
-  contactPostUrl = "https://contact.api.wigglep1ne.dev/contact"
+
+[params.seo]
+  homeType = "Person"
+
+[params.home]
+  layout = "profile"
+
+[[params.home.links]]
+  name = "Read the blog"
+  url = "https://blog.wigglep1ne.dev/"
+
+[params.contact]
+  endpoint = "https://contact.api.wigglep1ne.dev/contact"
+  publicKeyURL = "static/pgp/public.asc"
+  openpgpScriptURL = "https://cdn.jsdelivr.net/npm/openpgp@6.3.1/dist/openpgp.min.js"
+  openpgpIntegrity = "sha384-sPmo7pGITv1/X4Bq5p4najbJZGUD3noWlHwrihDBwJ87a7DTu7sSr6uj+B5t/KA+"
+  encryptionEnabled = true
+  encryptedFields = ["name", "surname", "email", "subject", "message"]
+
+[[params.contact.fields]]
+  name = "name"
+  label = "Name"
+  type = "text"
+  required = true
+
+[[params.contact.fields]]
+  name = "surname"
+  label = "Surname"
+  type = "text"
+  required = true
+
+[[params.contact.fields]]
+  name = "email"
+  label = "Email"
+  type = "email"
+  required = true
+
+[[params.contact.fields]]
+  name = "subject"
+  label = "Subject"
+  type = "text"
+  required = false
+
+[[params.contact.fields]]
+  name = "message"
+  label = "Message"
+  type = "textarea"
+  rows = 5
+  required = true
 
 [markup]
   [markup.goldmark]
@@ -50,4 +97,4 @@ title = "wigglep1ne | About me"
 
 [[module.imports]]
   path = "github.com/wigglep1ne/theme"
-  version = "v0.1.2"
+  version = "v0.1.3"

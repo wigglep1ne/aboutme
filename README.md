@@ -34,19 +34,18 @@ The Worker name in the Cloudflare dashboard must match `name` in `wrangler.toml`
 
 ```
 ├── go.mod               # Hugo module project
-├── hugo.direct.sum      # Pinned checksum for the shared theme
+├── go.sum               # Pinned checksums for Hugo modules and Go tools
 ├── hugo.toml            # Site config and pinned shared theme
 ├── content/             # Home, about, and contact pages
-├── layouts/             # Site-specific home and contact layouts
 ├── static/static/pgp/   # Public PGP key
-└── archetypes/          # Default front matter
+└── scripts/             # Build and asset fingerprinting
 ```
 
-Shared layouts, navigation, metadata, styles, and favicons come from [wigglep1ne/theme](https://github.com/wigglep1ne/theme).
+Layouts, archetypes, navigation, metadata, styles, scripts, and favicons come from [wigglep1ne/theme](https://github.com/wigglep1ne/theme). The homepage links, contact form, endpoint, fields, and PGP settings are configured in `hugo.toml`.
 
 ## Features
 
-- Zero JavaScript framework — vanilla HTML + minimal inline JS
+- Zero JavaScript framework — vanilla HTML and theme assets
 - Dark mode with system preference detection and toggle
 - Contact form with optional client-side PGP message encryption
 - Links to the separate blog at `blog.wigglep1ne.dev`
