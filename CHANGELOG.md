@@ -5,6 +5,8 @@
 ### Changed
 
 - Pin the shared Hugo theme at v0.1.2 and manage its obfuscator as a Go tool dependency.
+- Replace the Node.js asset fingerprint updater with a Bash script used by the build and Docker pipelines.
+- Install Hugo 0.170.1 with a verified checksum when the build image provides another version.
 
 ### Fixed
 
