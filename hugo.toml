@@ -29,7 +29,7 @@ title = "wigglep1ne | About me"
   url = "https://blog.wigglep1ne.dev/"
 
 [params.contact]
-  endpoint = "https://contact.api.wigglep1ne.dev/contact"
+  endpoint = "https://contact.api.lbenicio.dev/contact"
   publicKeyURL = "static/pgp/public.asc"
   openpgpScriptURL = "https://cdn.jsdelivr.net/npm/openpgp@6.3.1/dist/openpgp.min.js"
   openpgpIntegrity = "sha384-sPmo7pGITv1/X4Bq5p4najbJZGUD3noWlHwrihDBwJ87a7DTu7sSr6uj+B5t/KA+"
